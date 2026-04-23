@@ -67,8 +67,7 @@ def analyze_transactions(file_path: str | None = None, upload: UploadFile | None
             amount=float(row["amount"]),
             category=row["category"],
         )
-        for _, row in cleaned_df.iterrows()
+        for row in cleaned_df.to_dict("records")
     ]
 
     return AnalyzeResponse(transactions=transactions, summary=summary)
-

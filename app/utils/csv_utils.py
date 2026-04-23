@@ -12,6 +12,5 @@ def read_csv_from_path(file_path: str) -> pd.DataFrame:
 def read_csv_from_upload(file: UploadFile, file_content: bytes) -> pd.DataFrame:
     """Load transaction data from an uploaded CSV file."""
     if not file.filename or not file.filename.lower().endswith(".csv"):
-        raise ValueError("Uploaded file must be a CSV.")
+        raise ValueError(f"Uploaded file must be a CSV, received: {file.filename!r}")
     return pd.read_csv(BytesIO(file_content))
-
